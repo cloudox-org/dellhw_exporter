@@ -3,9 +3,9 @@
 %global group prometheus
 
 Name: dellhw_exporter
-Version: 2.0.0
+Version: 2.3.0
 Release: 1%{?dist}
-Summary: Dell Hardware OMSA exporter
+Summary: Prometheus exporter for Dell hardware metrics via OMSA
 License: ASL 2.0
 URL:     https://github.com/galexrt/dellhw_exporter
 
@@ -54,5 +54,16 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Tue Mar 31 2026 Ivan Garcia <igarcia@cloudox.org> - 2.0.0
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 2.3.0-1
+- Update to 2.3.0
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- 2.3.0: [CHORE] Update base image to use Rocky Linux 9.8
+- 2.2.0: [FEATURE] Generate source and container image SBOMs with Waybill, include
+  the source SBOM in release tarballs, and upload both SBOMs to GitHub releases
+- 2.1.0: [FIX] Use storage controller reports for physical disk collection on
+  controllers without standalone pdisk reports
+- 2.1.0: [FIX] Keep collectors enabled when availability checks pass
+- 2.1.0: [CHORE] Update golang to 1.26.8
+- Fix spec typos and normalize summary/changelog
+* Tue Mar 31 2026 Ivan Garcia <igarcia@cloudox.org> - 2.0.0-1
 - Initial packaging for the 2.0.0 branch
